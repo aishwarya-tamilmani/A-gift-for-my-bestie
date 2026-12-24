@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Little Christmas Blessing for Eva ♡</title>
+<meta name="claude:search" content="A Christmas greeting page for Eva with snowfall, an envelope that opens into a letter, a Bible verse, a prayer and a gift box. Warm ivory, champagne gold and forest green, with optional carol music.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Dancing+Script:wght@500&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#fbf6ea;--beige:#efe3cc;--gold:#c9a55c;--deep:#8a6a2c;--green:#173a2c;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ivory);color:var(--green);font:1.2rem/1.7 'Cormorant Garamond',Georgia,serif;text-align:center;overflow-x:hidden}
+section{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4rem;padding:4rem 1.25rem}
+h1,h2{font-family:'Great Vibes',cursive;font-weight:400;line-height:1.2}
+h1{font-size:clamp(3rem,12vw,6rem)}h2{font-size:clamp(2.4rem,8vw,3.8rem)}
+.night{background:radial-gradient(circle at 50% 25%,#2d604a,var(--green) 65%);color:var(--ivory)}
+.night h1,.night h2{color:#efd9a0;text-shadow:0 0 24px #c9a55c88}
+button{font:600 1.1rem 'Cormorant Garamond',Georgia,serif;cursor:pointer;border:0;border-radius:99px;padding:.8rem 1.8rem;background:linear-gradient(120deg,#b8913f,#f1dca4,#c9a55c);color:var(--green);box-shadow:0 6px 24px #c9a55c66;transition:transform .3s}
+button:hover{transform:translateY(-2px)}
+button:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.star{font-size:5rem;line-height:1;color:#f6dc92;text-shadow:0 0 18px #ffe7a6,0 0 60px #c9a55c;animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{opacity:.7;transform:scale(1.08)}}
+#story{display:none}
+.fade{opacity:0;transition:opacity 1.2s,transform 1.2s;transform:translateY(16px)}
+.fade.on{opacity:1;transform:none}
+#env{position:relative;width:min(320px,85vw);height:210px;background:#d9bc7c;padding:0;border-radius:8px;margin-top:2rem;perspective:800px}
+#env i{position:absolute;inset:0}
+.flap{clip-path:polygon(0 0,100% 0,50% 62%);background:#e8d29b;transform-origin:top;transition:transform 1s;z-index:2}
+.pocket{clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);background:linear-gradient(#d4b36c,#b8934b)}
+.seal{z-index:3;display:grid;place-items:center;top:40px!important;font-style:normal;font-size:2.2rem;color:var(--green)}
+#env.open .flap{transform:rotateX(180deg);z-index:0}
+#env.open .seal{opacity:0}
+#letter{display:none;max-width:620px;background:#fffdf6;border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:-9px;padding:2.5rem 1.8rem;font:500 1.3rem/1.8 'Dancing Script',cursive;text-align:left;box-shadow:0 20px 50px #8a6a2c33;animation:rise 1.4s}
+#letter p{margin-bottom:1rem}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}}
+.verse{max-width:640px;border:3px double var(--gold);border-radius:320px 320px 12px 12px;padding:4.5rem 2rem 2.5rem;box-shadow:0 0 40px #c9a55c55,inset 0 0 30px #c9a55c22}
+blockquote{font-size:clamp(1.5rem,5vw,2.1rem);font-style:italic;line-height:1.5}
+.heaven{background:radial-gradient(ellipse at top,#fff 10%,var(--beige),var(--ivory))}
+.text{max-width:600px}
+.tree{position:relative;width:240px;height:290px}
+.tree b{position:absolute;inset:25px 0 35px;background:linear-gradient(100deg,#4d8a68,#245a41);clip-path:polygon(50% 0,70% 30%,61% 30%,83% 62%,71% 62%,100% 100%,0 100%,29% 62%,17% 62%,39% 30%,30% 30%)}
+.tree b+b{inset:255px 105px 0;background:#8a6a2c;clip-path:none}
+.tree span{position:absolute;width:9px;height:9px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 12px 4px #f1cf72;animation:glow 2.4s infinite}
+.tree em{position:absolute;top:-8px;left:0;right:0;font-style:normal;font-size:3rem}
+#gift{background:none;box-shadow:none;font-size:4.5rem;padding:0}
+#secret{max-width:480px;border:1px solid var(--gold);border-radius:14px;padding:1.2rem}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:5}
+.fab{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:6;padding:.5rem 1rem;font-size:1rem}
+#music{left:14px}#top{right:14px;display:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}canvas{display:none}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<section class="night" id="welcome">
+  <div class="star">✦</div>
+  <p><i>A little Christmas surprise awaits...</i></p>
+  <h1>For My Dearest Eva ♡</h1>
+  <p>A little gift wrapped with love and prayers.</p>
+  <button id="start">Open Your Christmas Surprise</button>
+</section>
+
+<main id="story">
+<section id="post">
+  <h2 class="fade">A letter for you</h2>
+  <button id="env" aria-label="Open the envelope"><i class="pocket"></i><i class="flap"></i><i class="seal">♡</i></button>
+  <p id="hint">Tap the envelope</p>
+  <article id="letter">
+    <p>To my dearest Eva,</p>
+    <p>Merry Christmas, my bestest bestie!</p>
+    <p>This Christmas, I just want to thank God for the beautiful blessing of having you in my life. Some people make life a little brighter just by being in it, and you're one of those people.</p>
+    <p>My prayer for you is that Jesus fills your heart with endless joy, gives you strength through every difficult season, guides every step you take, and blesses you beyond what you can imagine.</p>
+    <p>May your dreams come true, your smile never fade, and your faith grow stronger every day.</p>
+    <p>And remember, no matter how busy life gets or how many years pass, you're stuck with me!</p>
+    <p>May the light of Jesus always shine upon you.</p>
+    <p>With lots of love,<br>Your bestie, always. ♡</p>
+  </article>
+</section>
+
+<section class="night">
+  <div class="star">★</div>
+  <h2 class="fade">A Christmas Promise</h2>
+  <figure class="verse fade">
+    <blockquote>“For unto you is born this day in the city of David a Saviour, which is Christ the Lord.”</blockquote>
+    <figcaption>Luke 2:11 (KJV)</figcaption>
+  </figure>
+</section>
+
+<section class="heaven">
+  <h2 class="fade">A Little Prayer for You ♡</h2>
+  <div class="text fade">
+    <p>Heavenly Father, thank You for Eva. Bless her with happiness, and let Your peace rest gently on her heart.</p>
+    <p>Guide her decisions and hold her future in Your hands. When days are hard, be her strength.</p>
+    <p>Protect her and everyone she loves. Keep her faith strong, and fill her life with blessings that never run out.</p>
+    <p>In Jesus’ name, Amen.</p>
+  </div>
+</section>
+
+<section class="night">
+  <div class="tree" aria-label="A glowing Christmas tree"><b></b><b></b><em class="star">★</em>
+    <span style="left:115px;top:80px"></span><span style="left:92px;top:130px"></span><span style="left:138px;top:155px"></span><span style="left:75px;top:200px"></span><span style="left:125px;top:215px"></span><span style="left:170px;top:232px"></span><span style="left:40px;top:237px"></span>
+  </div>
+  <h2 class="fade">Forever grateful for you, Eva!</h2>
+  <p class="text fade">May every Christmas remind you of how deeply you are loved, how precious you are, and how faithful God is.</p>
+  <p>One more little thing. Tap your gift.</p>
+  <button id="gift" aria-label="Open your gift" aria-expanded="false">🎁</button>
+  <p id="secret" hidden>Your secret message: you are one of the answered prayers I thank God for. Show me this message any time, and I owe you a hug and a treat. ♡</p>
+  <h2 class="fade">Merry Christmas, my bestest bestie! ♡</h2>
+</section>
+</main>
+
+<button class="fab" id="music" aria-pressed="false">♫ Play music</button>
+<button class="fab" id="top" aria-label="Back to top">↑ Top</button>
+
+<script>
+const $=id=>document.getElementById(id);
+
+$('start').onclick=()=>{$('story').style.display='block';$('post').scrollIntoView()};
+$('env').onclick=()=>{
+  $('env').classList.add('open');
+  $('hint').textContent='';
+  setTimeout(()=>{$('letter').style.display='block';$('letter').scrollIntoView({block:'start'})},900);
+};
+$('gift').onclick=()=>{$('secret').hidden=false;$('gift').textContent='💝';$('gift').setAttribute('aria-expanded','true')};
+$('top').onclick=()=>scrollTo({top:0});
+addEventListener('scroll',()=>$('top').style.display=scrollY>400?'block':'none');
+
+const seen=new IntersectionObserver(list=>list.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}));
+document.querySelectorAll('.fade').forEach(el=>seen.observe(el));
+
+// Snow and golden dust
+const c=$('snow'),x=c.getContext('2d');
+const size=()=>{c.width=innerWidth;c.height=innerHeight};size();addEventListener('resize',size);
+const flakes=Array.from({length:innerWidth<600?45:90},(_,i)=>({x:Math.random(),y:Math.random(),r:Math.random()*2+1,gold:i%3==0}));
+(function draw(t){
+  x.clearRect(0,0,c.width,c.height);
+  for(const f of flakes){
+    f.y+=(f.gold?-.0004:.0009)*f.r/2;
+    f.y=(f.y+1)%1;
+    x.fillStyle=f.gold?'rgba(214,170,75,.7)':'rgba(255,255,255,.85)';
+    x.beginPath();x.arc(f.x*c.width+Math.sin(t/1500+f.r*9)*12,f.y*c.height,f.r,0,7);x.fill();
+  }
+  requestAnimationFrame(draw);
+})(0);
+
+// "Silent Night", played by the browser: [frequency, beats]
+const C=262,D=294,E=330,F=349,G=392,A=440,B=494,c5=523,d5=587,e5=659,f5=698;
+const line1=[[G,1.5],[A,.5],[G,1],[E,3]],line2=[[A,2],[A,1],[c5,1.5],[B,.5],[A,1],...line1];
+const tune=[...line1,...line1,[d5,2],[d5,1],[B,3],[c5,2],[c5,1],[G,3],...line2,...line2,[d5,2],[d5,1],[f5,1.5],[d5,.5],[B,1],[c5,3],[e5,3],[c5,1],[G,1],[E,1],[G,1.5],[F,.5],[D,1],[C,5]];
+let audio,loop;
+function play(){
+  audio=new (window.AudioContext||window.webkitAudioContext)();
+  let t=audio.currentTime+.1;
+  for(const [hz,beats] of tune){
+    const o=audio.createOscillator(),v=audio.createGain(),len=beats*.6;
+    o.frequency.value=hz;
+    v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(.12,t+.05);v.gain.exponentialRampToValueAtTime(.001,t+len);
+    o.connect(v).connect(audio.destination);o.start(t);o.stop(t+len);
+    t+=len;
+  }
+  loop=setTimeout(()=>{audio.close();play()},(t-audio.currentTime+1)*1000);
+}
+$('music').onclick=()=>{
+  const on=$('music').getAttribute('aria-pressed')!='true';
+  if(on)play();else{clearTimeout(loop);audio.close()}
+  $('music').setAttribute('aria-pressed',on);
+  $('music').textContent=on?'❚❚ Pause music':'♫ Play music';
+};
+</script>
+</body>
+</html>
